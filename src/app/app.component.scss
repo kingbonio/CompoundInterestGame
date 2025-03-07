@@ -1,0 +1,60 @@
+.game-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400px;
+  height: 400px;
+
+  .number {
+    margin: auto;
+    width: 60px;
+    padding: 30px;
+    font-size: 3rem;
+    text-align: center;
+  }
+
+  .options {
+    display: flex;
+    justify-content: space-between;
+
+    .answer-button {
+      background-color: white;
+      padding: 10px;
+      margin: 10px;
+    }
+  }
+
+  .time-remaining {
+    margin: auto;
+    text-align: center;
+    padding: 20px;
+    font-size: 2rem;
+  }
+
+  .score-wrapper {
+    margin: auto;
+    text-align: center;
+    padding: 20px;
+    font-size: 2rem;
+  }
+
+  .correct, .incorrect {
+    margin: auto;
+    text-align: center;
+    font-size: 2rem;
+    color: green;
+  }
+
+  .restart-game-wrapper {
+    display: flex;
+    justify-content: space-between;
+
+    .restart-game-button {
+      margin: auto;
+      background-color: white;
+      padding: 10px;
+    }
+  }
+}
+
