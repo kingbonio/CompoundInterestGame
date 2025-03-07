@@ -39,11 +39,22 @@
     font-size: 2rem;
   }
 
-  .correct, .incorrect {
-    margin: auto;
-    text-align: center;
-    font-size: 2rem;
-    color: green;
+  .correct-wrapper {
+    height: 3rem;
+    
+    .correct, .incorrect {
+      margin: auto;
+      text-align: center;
+      font-size: 2rem;
+    }
+
+    .correct {
+      color: green;
+    }
+
+    .incorrect {
+      color: red;
+    }
   }
 
   .restart-game-wrapper {

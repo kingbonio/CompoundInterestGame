@@ -7,6 +7,15 @@
 
   <div class="number">{{ answer }}</div>
 
+  <div class="correct-wrapper">
+    <div class="correct" *ngIf="lastAnswerCorrect && answerGiven && !gameOver">
+      Correct!
+    </div>
+
+    <div class="incorrect" *ngIf="!lastAnswerCorrect && answerGiven && !gameOver">
+      Wrong!
+    </div>
+  </div>
 
   <!--Timer-->
   <div class="time-remaining">Time remaining: {{ timeRemaining }}</div>
@@ -20,16 +29,11 @@
     <div *ngIf="gameOver">
       You scored: {{ score }}
     </div>
+    <div>
+      High score: {{ highScore }}
+    </div>
   </div>
 
-
-  <div class="correct" *ngIf="lastAnswerCorrect && answerGiven && !gameOver">
-    Correct!
-  </div>
-
-  <div class="incorrect" *ngIf="!lastAnswerCorrect && answerGiven && !gameOver">
-    Wrong!
-  </div>
 
   <div class="restart-game-wrapper">
     <button *ngIf="gameOver" class="restart-game-button" (click)="restartGame()">Restart Game</button>

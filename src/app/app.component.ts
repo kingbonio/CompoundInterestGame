@@ -19,6 +19,7 @@ export class AppComponent implements OnInit {
   public answerGiven: boolean = false;
   public lastAnswerCorrect: boolean = false;
   public score: number = 0;
+  public highScore: number = 0;
   public timeRemaining: number = TIMER_MAX;
   public gameOver: boolean = false;
 
@@ -37,6 +38,11 @@ export class AppComponent implements OnInit {
     this.answerGiven = true;
     if (this.answer === this.multipliers[index] * this.initialNumber) {
       this.score++;
+
+      if (this.score > this.highScore) {
+        this.highScore++;
+      }
+
       this.lastAnswerCorrect = true;
     } else {
       this.lastAnswerCorrect = false;
