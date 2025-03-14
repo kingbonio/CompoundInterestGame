@@ -41,7 +41,7 @@
 
   .correct-wrapper {
     height: 3rem;
-    
+
     .correct, .incorrect {
       margin: auto;
       text-align: center;
@@ -64,6 +64,7 @@
     .restart-game-button {
       margin: auto;
       background-color: white;
+      border: solid red 2px;
       padding: 10px;
     }
   }

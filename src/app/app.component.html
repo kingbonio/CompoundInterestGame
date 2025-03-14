@@ -2,7 +2,7 @@
   <div class="number">{{ initialNumber }}</div>
 
   <div class="options">
-      <button *ngFor="let multiplier of multipliers; let index = index" class="answer-button" (click)="selectMultiplierAsAnswer(index)" [disabled]="gameOver">x {{ multiplier }}</button>
+      <button *ngFor="let percentage of percentages; let index = index" class="answer-button" (click)="selectPercentageAsAnswer(index)" [disabled]="gameOver">+{{ percentage }}%</button>
   </div>
 
   <div class="number">{{ answer }}</div>

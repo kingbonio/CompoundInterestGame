@@ -3,6 +3,7 @@ import { RouterOutlet } from '@angular/router';
 import {NgForOf, NgIf} from "@angular/common";
 
 export const TIMER_MAX = 30;
+export const ANSWER_OPTIONS: Array<number> = [2,4,8];
 
 @Component({
   selector: 'app-root',
@@ -14,7 +15,7 @@ export const TIMER_MAX = 30;
 export class AppComponent implements OnInit {
   title = 'maths-game';
   public initialNumber: number = 0;
-  public multipliers: Array<number> = [2,4,8];
+  public percentages: Array<number> = ANSWER_OPTIONS;
   public answer: number = 0;
   public answerGiven: boolean = false;
   public lastAnswerCorrect: boolean = false;
@@ -29,14 +30,14 @@ export class AppComponent implements OnInit {
   }
 
   public setNewQuestion(): void {
-    this.initialNumber = Math.floor(Math.random() * (100 - 1 + 1) + 1);
-    const randomIndex = Math.floor(Math.random() * (2 + 1));
-    this.answer = this.initialNumber * this.multipliers[randomIndex];
+    this.initialNumber = this.getInitialNumber();
+    const answerIndex = Math.floor(Math.random() * (2 + 1));
+    this.answer = this.getAnswer(this.initialNumber, this.percentages[answerIndex]);
   }
 
-  public selectMultiplierAsAnswer(index: number): void {
+  public selectPercentageAsAnswer(index: number): void {
     this.answerGiven = true;
-    if (this.answer === this.multipliers[index] * this.initialNumber) {
+    if (this.isAnswerCorrect(index)) {
       this.score++;
 
       if (this.score > this.highScore) {
@@ -49,6 +50,27 @@ export class AppComponent implements OnInit {
     }
 
     this.moveToNextQuestion();
+  }
+
+  public restartGame() : void {
+    this.setNewQuestion();
+    this.timeRemaining = TIMER_MAX;
+    this.answerGiven = false;
+    this.gameOver = false;
+    this.score = 0;
+  }
+
+  private getInitialNumber() {
+    // return Math.floor(Math.random() * (100 - 1 + 1) + 1);
+    return Math.floor(Math.random() * (10 - 1 + 1) + 1) * 10;
+  }
+
+  private isAnswerCorrect(answerIndex: number): boolean {
+    return this.answer === this.getAnswer(this.initialNumber, this.percentages[answerIndex]);
+  }
+
+  private getAnswer(initialNumber: number, percentage: number): number {
+    return initialNumber + ((this.initialNumber / 100) *  percentage);
   }
 
   private moveToNextQuestion(): void {
@@ -69,13 +91,5 @@ export class AppComponent implements OnInit {
         this.gameOver = true;
       }
     }, 1000)
-  }
-
-  public restartGame() : void {
-    this.setNewQuestion();
-    this.timeRemaining = TIMER_MAX;
-    this.answerGiven = false;
-    this.gameOver = false;
-    this.score = 0;
   }
 }
