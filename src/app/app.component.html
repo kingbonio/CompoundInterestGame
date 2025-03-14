@@ -1,11 +1,11 @@
 <div class="game-container">
-  <div class="number">{{ initialNumber }}</div>
+  <div class="number">{{ initialNumber() }}</div>
 
   <div class="options">
-      <button *ngFor="let percentage of percentages; let index = index" class="answer-button" (click)="selectPercentageAsAnswer(index)" [disabled]="gameOver">+{{ percentage }}%</button>
+      <button *ngFor="let percentage of percentages; let index = index" class="answer-button" (click)="selectPercentageAsAnswer(index)" [disabled]="gameOver || awaitingTurn">+{{ percentage }}%</button>
   </div>
 
-  <div class="number">{{ answer }}</div>
+  <div class="number">{{ answer() }}</div>
 
   <div class="correct-wrapper">
     <div class="correct" *ngIf="lastAnswerCorrect && answerGiven && !gameOver">
