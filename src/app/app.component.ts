@@ -1,23 +1,32 @@
-import {Component, computed, OnInit, signal, Signal, WritableSignal} from '@angular/core';
+import {Component, computed, effect, EffectRef, OnInit, signal, Signal, WritableSignal} from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import {NgForOf, NgIf} from "@angular/common";
+import {NgClass, NgForOf, NgIf} from "@angular/common";
+import {NumberGenerator} from "./helpers/number-generator";
+import {Calculations} from "./helpers/calculations";
 
-export const NEXT_QUESTION_DELAY = 100;
-export const TIMER_MAX = 30;
-export const ANSWER_OPTIONS: Array<number> = [2,4,8];
+export const MAX_INDEX: number = 2;
+export const NEXT_QUESTION_DELAY: number = 1500;
+export const TIMER_MAX: number = 30;
+export const ANSWER_OPTIONS: Array<number> = [2,3,4];
+export const TERMS_IN_YEARS: Array<number> = [10, 20, 30];
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, NgForOf, NgIf],
+  imports: [RouterOutlet, NgForOf, NgIf, NgClass],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
 export class AppComponent implements OnInit {
   public initialNumber: WritableSignal<number> = signal(0);
-  public answer: Signal<number> = computed(() =>  this.getAnswer(this.initialNumber(), this.percentages[Math.floor(Math.random() * (2 + 1))]));
+  public selectedTerm: WritableSignal<number> = signal(TERMS_IN_YEARS[0]);
+  public optionsIndex: WritableSignal<number> = signal(NumberGenerator.generateRandomAnswersIndex(MAX_INDEX));
+  public answer: Signal<number> = computed(() =>  Calculations.calculateCompoundInterest(this.initialNumber(), this.percentages[this.optionsIndex()], this.selectedTerm()));
+  // public logger: EffectRef = effect(() => console.log("Initial number has been updated", this.initialNumber()));
+  // public logger2: EffectRef = effect(() => console.log("Compound interest over 20 years at 4% is ", Calculations.calculateCompoundInterest(this.initialNumber(), 4, this.term())));
 
   public percentages: Array<number> = ANSWER_OPTIONS;
+  public termsInYears: Array<number> = TERMS_IN_YEARS;
 
   public answerGiven: boolean = false;
   public awaitingTurn: boolean = false;
@@ -62,20 +71,22 @@ export class AppComponent implements OnInit {
   }
 
   private setInitialNumber(): void {
-    let newInitialNumber: number = 0;
+    let newInitialNumber: number;
 
     do {
-      newInitialNumber = Math.floor(Math.random() * (10 - 1 + 1) + 1) * 10;
+      newInitialNumber = NumberGenerator.generateRandomInitialNumber(3, 1000);
     } while (this.initialNumber() === newInitialNumber);
 
     this.initialNumber.set(newInitialNumber);
+    this.optionsIndex.set(NumberGenerator.generateRandomAnswersIndex(MAX_INDEX))
   }
 
   private isAnswerCorrect(answerIndex: number): boolean {
-    return this.answer() === this.getAnswer(this.initialNumber(), this.percentages[answerIndex]);
+    return this.answer() === Calculations.calculateCompoundInterest(this.initialNumber(), this.percentages[answerIndex], this.selectedTerm());
   }
-  private getAnswer(initialNumber: number, percentage: number): number {
-    return initialNumber + ((this.initialNumber() / 100) *  percentage);
+
+  public setTermInYears(index: number): void {
+    this.selectedTerm.set(TERMS_IN_YEARS[index]);
   }
 
   private moveToNextQuestion(): void {
