@@ -3,73 +3,72 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 500px;
-  height: 400px;
+  font-family: arial;
 
-  .number {
-    margin: auto;
-    padding: 30px;
-    font-size: 3rem;
-    text-align: center;
+  .active-game-wrapper, .end-game-wrapper {
+    height: 350px;
   }
 
-  .options {
-    width: 300px;
-    margin: auto;
-    display: flex;
-    justify-content: space-between;
+  .active-game-wrapper {
 
+    .initial-number, .answer {
+      margin: auto;
+      padding: 30px;
+      font-size: 3rem;
+      text-align: center;
+    }
 
-    .answer-button {
-      background-color: white;
-      padding: 10px;
-      margin: 10px;
+    .options {
+      width: 300px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
 
-      &.correct-answer {
-        background-color: #ace0ac !important;
+      .answer-button {
+        background-color: white;
+        padding: 10px;
+        margin: 10px;
+
+        &.correct-answer {
+          background-color: #ace0ac !important;
+        }
+      }
+    }
+
+    .correct-wrapper {
+      height: 3rem;
+
+      .correct, .incorrect {
+        margin: auto;
+        text-align: center;
+        font-size: 2rem;
+      }
+
+      .correct {
+        color: green;
+      }
+
+      .incorrect {
+        color: red;
       }
     }
   }
 
-  .time-remaining {
-    margin: auto;
-    text-align: center;
-    padding: 20px;
-    font-size: 2rem;
-  }
-
-  .score-wrapper {
-    margin: auto;
-    text-align: center;
-    padding: 20px;
-    font-size: 2rem;
-  }
-
-  .correct-wrapper {
-    height: 3rem;
-
-    .correct, .incorrect {
-      margin: auto;
-      text-align: center;
-      font-size: 2rem;
-    }
-
-    .correct {
-      color: green;
-    }
-
-    .incorrect {
-      color: red;
-    }
-  }
-
-  .restart-game-wrapper {
+  .end-game-wrapper {
     margin: auto;
 
     .game-over-text {
       width: 100%;
-      display: flex;
-      justify-content: center;
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .change-term-text {
+      width: 100%;
+      text-align: center;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
     }
 
     .term-options {
@@ -91,12 +90,30 @@
       width: 100%;
       display: flex;
       justify-content: center;
+      padding-top: 2rem;
 
       .restart-game-button {
         background-color: white;
-        border: solid red 2px;
         padding: 10px;
       }
+    }
+  }
+
+  .game-data-wrapper {
+    font-size: 1.5rem;
+
+    .time-remaining {
+      margin: auto;
+      text-align: center;
+      padding: 20px;
+      color: #888888;
+    }
+
+    .score-wrapper {
+      margin: auto;
+      text-align: center;
+      padding: 20px;
+      color: #888888;
     }
   }
 }

@@ -22,8 +22,6 @@ export class AppComponent implements OnInit {
   public selectedTerm: WritableSignal<number> = signal(TERMS_IN_YEARS[0]);
   public optionsIndex: WritableSignal<number> = signal(NumberGenerator.generateRandomAnswersIndex(MAX_INDEX));
   public answer: Signal<number> = computed(() =>  Calculations.calculateCompoundInterest(this.initialNumber(), this.percentages[this.optionsIndex()], this.selectedTerm()));
-  // public logger: EffectRef = effect(() => console.log("Initial number has been updated", this.initialNumber()));
-  // public logger2: EffectRef = effect(() => console.log("Compound interest over 20 years at 4% is ", Calculations.calculateCompoundInterest(this.initialNumber(), 4, this.term())));
 
   public percentages: Array<number> = ANSWER_OPTIONS;
   public termsInYears: Array<number> = TERMS_IN_YEARS;

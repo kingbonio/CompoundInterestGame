@@ -1,58 +1,73 @@
 <div class="game-container">
-  <div class="number">
-    @if (gameOver) {
-      --
-    } @else {
-      {{ initialNumber() }} over {{ selectedTerm() }} years
-    }
-  </div>
 
-  <div class="options">
-      <button *ngFor="let percentage of percentages; let index = index" [ngClass]="{ 'correct-answer': answerGiven && index === optionsIndex() }" class="answer-button" (click)="selectPercentageAsAnswer(index)" [disabled]="gameOver || awaitingTurn">+{{ percentage }}%</button>
-  </div>
+  @if (!gameOver) {
 
-  <div class="number">{{ gameOver ? '--' : answer() }}</div>
+    <!--Active Game-->
+    <div class="active-game-wrapper">
+      <!--Question-->
+      <div class="initial-number">
+          {{ initialNumber() }} over {{ selectedTerm() }} years
+      </div>
 
-  <div class="correct-wrapper">
-    <div class="correct" *ngIf="lastAnswerCorrect && answerGiven && !gameOver">
-      Correct!
-    </div>
+      <!--Answer Options-->
+      <div class="options">
+          <button *ngFor="let percentage of percentages; let index = index" [ngClass]="{ 'correct-answer': answerGiven && index === optionsIndex() }" class="answer-button" (click)="selectPercentageAsAnswer(index)" [disabled]="gameOver || awaitingTurn">+{{ percentage }}%</button>
+      </div>
 
-    <div class="incorrect" *ngIf="!lastAnswerCorrect && answerGiven && !gameOver">
-      Wrong!
-    </div>
-  </div>
+      <!--Answer-->
+      <div class="answer">{{ gameOver ? '--' : answer() }}</div>
 
-  <!--Timer-->
-  <div class="time-remaining">Time remaining: {{ timeRemaining }}</div>
+      <!--Answer Response-->
+      <div class="correct-wrapper">
+        <div class="correct" *ngIf="lastAnswerCorrect && answerGiven && !gameOver">
+          Correct!
+        </div>
 
-
-  <!--Score-->
-  <div class="score-wrapper">
-    <div *ngIf="!gameOver">
-      Score: {{ score }}
-    </div>
-    <div *ngIf="gameOver">
-      You scored: {{ score }}
-    </div>
-    <div>
-      High score: {{ highScore }}
-    </div>
-  </div>
-
-
-  <div *ngIf="gameOver" class="restart-game-wrapper">
-    <div class="game-over-text">
-      Game Over. Try a different term?
-    </div>
-    <div class="term-options">
-      <div *ngFor="let term of termsInYears; let index = index">
-        <button class="term-button" [ngClass]="{ selected: term === selectedTerm() }" (click)="setTermInYears(index)">{{ term }} years</button>
+        <div class="incorrect" *ngIf="!lastAnswerCorrect && answerGiven && !gameOver">
+          Wrong!
+        </div>
       </div>
     </div>
 
-    <div class="restart-game-container">
-      <button class="restart-game-button" (click)="restartGame()">Restart Game</button>
+  } @else {
+
+    <!--End game section-->
+    <div class="end-game-wrapper">
+      <div class="game-over-text">
+        Game Over.
+      </div>
+      <div class="change-term-text">
+        Try a different term?
+      </div>
+      <div class="term-options">
+        <div *ngFor="let term of termsInYears; let index = index">
+          <button class="term-button" [ngClass]="{ selected: term === selectedTerm() }" (click)="setTermInYears(index)">{{ term }} years</button>
+        </div>
+      </div>
+
+      <div class="restart-game-container">
+        <button class="restart-game-button" (click)="restartGame()">Restart Game</button>
+      </div>
+    </div>
+  }
+
+  <!--Scoring Section-->
+  <div class="game-data-wrapper">
+
+    <!--Timer-->
+    <div class="time-remaining">Time remaining: {{ timeRemaining }}</div>
+
+    <!--Score-->
+    <div class="score-wrapper">
+      <div *ngIf="!gameOver">
+        Score: {{ score }}
+      </div>
+      <div *ngIf="gameOver">
+        You scored: {{ score }}
+      </div>
+      <div>
+        High score: {{ highScore }}
+      </div>
     </div>
   </div>
 </div>
